@@ -1169,6 +1169,28 @@
 
             <div class="mb-8">
               <label
+                for="layoutPreference"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Layout preference (optional)</label
+              >
+              <select
+                id="layoutPreference"
+                name="layoutPreference"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              >
+                <option value="">Choose if you have a preference</option>
+                <option value="Single Page">
+                  Single page - one scrollable page
+                </option>
+                <option value="Multi-Page">
+                  Multi-page - separate pages for each section
+                </option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="mb-8">
+              <label
                 for="colorScheme"
                 class="block text-sm font-medium text-gray-700 mb-1"
                 >Brand colors or color preference (optional)</label
@@ -1324,6 +1346,7 @@
                   <p><strong>Features:</strong> <span id="review-features"></span></p>
                   <p><strong>Pages:</strong> <span id="review-pagesNeeded"></span></p>
                   <p><strong>Style:</strong> <span id="review-style"></span></p>
+                  <p><strong>Layout:</strong> <span id="review-layoutPreference"></span></p>
                   <p><strong>Colors:</strong> <span id="review-color"></span></p>
                   <p><strong>Other requirements:</strong> <span id="review-otherRequirements"></span></p>
                   <p><strong>Content and brand materials:</strong> <span id="review-contentAssets"></span></p>
@@ -1579,6 +1602,7 @@
           features: selectedFeatures || "None selected",
           pagesNeeded: value("pagesNeeded"),
           style: selectedStyle ? selectedStyle.value : "No preference",
+          layoutPreference: value("layoutPreference"),
           color: value("colorScheme"),
           targetAudience: value("targetAudience"),
           otherRequirements: value("otherRequirements"),
@@ -1649,7 +1673,9 @@
           submitText.textContent = "Submitting...";
           loadingSpinner.classList.remove("hidden");
 
-          const params = {
+          const readValue = (id) =>
+            document.getElementById(id).value.trim();
+          const formValues = {
             agencyName: document.getElementById("agencyName").value,
             contactPerson: document.getElementById("contactPerson").value,
             contactRole: document.getElementById("contactRole").value,
@@ -1675,6 +1701,7 @@
               document.querySelector('input[name="stylePreference"]:checked')
                 ?.value || "No preference",
             colorScheme: document.getElementById("colorScheme").value,
+            layoutPreference: document.getElementById("layoutPreference").value,
             features: Array.from(
               document.querySelectorAll('input[name="features"]:checked'),
             )
@@ -1688,23 +1715,75 @@
             budget: document.getElementById("budget").value,
             timeline: document.getElementById("timeline").value,
             additionalNotes: document.getElementById("additionalNotes").value,
-            termsAccepted: document.getElementById("terms").checked
-              ? "Yes"
-              : "No",
+            termsAccepted: document.getElementById("terms").checked,
           };
-          const clientNotes = params.additionalNotes.trim();
-          params.projectSummary = Object.entries(params)
-            .filter(([key]) => key !== "projectSummary" && key !== "termsAccepted")
-            .map(([key, value]) => `${key}: ${value || "Not provided"}`)
-            .join("\n");
-          params.additionalNotes = [
-            clientNotes ? `Client notes: ${clientNotes}` : "",
-            `Full project details:\n${params.projectSummary}`,
+          const selectedStyle = {
+            modern: "Modern",
+            professional: "Professional",
+            minimal: "Minimal",
+            creative: "Creative",
+            "not-sure": "No preference",
+            "No preference": "No preference",
+          }[formValues.stylePreference] || "No preference";
+          const businessType =
+            formValues.businessType === "Other" && formValues.otherBusinessType
+              ? `Other (${formValues.otherBusinessType})`
+              : formValues.businessType || "Not provided";
+          const projectType =
+            formValues.projectType === "Other" && formValues.otherProjectType
+              ? `Other (${formValues.otherProjectType})`
+              : formValues.projectType || "Not provided";
+          const projectDescription = [
+            ["Business overview", formValues.aboutAgency],
+            ["Project goals", formValues.projectGoals],
+            ["Target audience", formValues.targetAudience],
+            ["Project type", projectType],
+            ["Current website", formValues.currentWebsite],
+            ["Reference website", formValues.referenceWebsite],
+            ["Pages requested", formValues.pagesNeeded],
+            ["Other requirements", formValues.otherRequirements],
+            ["Content and brand materials", formValues.contentAssets],
+            ["Domain or hosting", formValues.domainHosting],
+            ["Contact role", formValues.contactRole],
+            ["Design style", selectedStyle],
+            ["Layout preference", formValues.layoutPreference],
+            ["Brand colors", formValues.colorScheme],
+            ["Approximate budget", formValues.budget],
+            ["Timeline", formValues.timeline],
+            ["Additional notes", formValues.additionalNotes],
           ]
-            .filter(Boolean)
+            .filter(([, value]) => value)
+            .map(([label, value]) => `${label}: ${value}`)
             .join("\n\n");
 
-          const termsChecked = document.getElementById("terms").checked;
+          const params = {
+            from_name: readValue("contactPerson") || "Not provided",
+            business_name: readValue("agencyName") || "Not provided",
+            email: readValue("email"),
+            phone: readValue("phone") || "Not provided",
+            location: readValue("location") || "Not provided",
+            business_type: businessType,
+            other_business_type:
+              formValues.businessType === "Other" &&
+              formValues.otherBusinessType
+                ? `(${formValues.otherBusinessType})`
+                : "",
+            website_style: selectedStyle,
+            primary_color: readValue("colorScheme") || "Not specified",
+            layout_preference:
+              readValue("layoutPreference") || "Not specified",
+            features: formValues.features || "None selected",
+            has_website: formValues.currentWebsite
+              ? "Yes"
+              : "Not specified",
+            current_url: readValue("currentWebsite") || "N/A",
+            budget: readValue("budget") || "Not provided",
+            timeline: readValue("timeline") || "Not provided",
+            description:
+              projectDescription || "No project description provided.",
+          };
+
+          const termsChecked = formValues.termsAccepted;
           if (!termsChecked) {
             alert(
               "Please agree to the Terms of Service and Privacy Policy before submitting.",
