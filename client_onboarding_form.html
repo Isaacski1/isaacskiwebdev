@@ -145,8 +145,6 @@
     <link rel="dns-prefetch" href="https://code.tidio.co" />
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
     <script>
       function nextStep(currentStepId, nextStepId) {
         const currentStep = document.getElementById(currentStepId);
@@ -155,15 +153,7 @@
         if (currentStep && nextStep) {
           currentStep.classList.remove("active");
           nextStep.classList.add("active");
-
-          // Update progress indicator
-          const progressItems = document.querySelectorAll(".progress-item");
-          progressItems.forEach((item) => {
-            if (item.dataset.step === nextStepId) {
-              item.classList.remove("opacity-50");
-              item.classList.add("text-white", "font-medium");
-            }
-          });
+          updateProgress(nextStepId);
         }
       }
 
@@ -174,20 +164,206 @@
         if (currentStep && prevStep) {
           currentStep.classList.remove("active");
           prevStep.classList.add("active");
+          updateProgress(prevStepId);
         }
       }
 
-      // Initialize Feather Icons
+      function updateProgress(activeStepId) {
+        const steps = ["step1", "step2", "step3"];
+        const activeIndex = steps.indexOf(activeStepId);
+
+        document.querySelectorAll(".progress-item").forEach((item) => {
+          const itemIndex = steps.indexOf(item.dataset.step);
+          const isActive = itemIndex === activeIndex;
+
+          item.classList.toggle("is-active", isActive);
+          item.classList.toggle("is-complete", itemIndex < activeIndex);
+          if (isActive) {
+            item.setAttribute("aria-current", "step");
+          } else {
+            item.removeAttribute("aria-current");
+          }
+        });
+
+        document
+          .querySelectorAll(".progress-connector")
+          .forEach((connector) => {
+            const nextStepIndex = steps.indexOf(connector.dataset.progressTo);
+            connector.classList.toggle(
+              "is-complete",
+              activeIndex >= nextStepIndex,
+            );
+          });
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
-        feather.replace();
+        updateProgress("step1");
       });
     </script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 
+      :root {
+        color-scheme: light;
+        --ink: #192a36;
+        --muted: #687780;
+        --brand: #f04a24;
+        --brand-dark: #ce3516;
+        --line: #e5e3dc;
+        --paper: #fffefa;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         font-family: "Poppins", sans-serif;
-        background-color: #f8fafc;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.96), transparent 36rem),
+          #f3f1eb;
+      }
+
+      .site-header {
+        background: rgba(255, 254, 250, 0.94);
+        border-bottom: 1px solid rgba(25, 42, 54, 0.08);
+      }
+
+      .site-header__inner {
+        width: min(1160px, calc(100% - 40px));
+        min-height: 82px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .agency-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .agency-brand img {
+        display: block;
+        flex: 0 0 auto;
+        width: 187px;
+        height: auto;
+      }
+
+      .agency-brand__divider {
+        width: 1px;
+        height: 34px;
+        background: #d8d5cd;
+      }
+
+      .agency-brand__name {
+        max-width: 150px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.45;
+        letter-spacing: 0.02em;
+      }
+
+      .header-contact {
+        color: var(--ink);
+        font-size: 0.84rem;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .header-contact__short {
+        display: none;
+      }
+
+      .header-contact:hover {
+        color: var(--brand-dark);
+      }
+
+      .onboarding-main {
+        width: min(100%, 1060px);
+        margin: 0 auto;
+        padding: 54px 24px 64px;
+      }
+
+      .intro-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 30px;
+      }
+
+      .intro-copy {
+        max-width: 680px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 12px;
+        color: var(--brand-dark);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 2px;
+        background: var(--brand);
+        content: "";
+      }
+
+      .intro-title {
+        margin: 0 0 10px;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 5vw, 3.25rem);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 1.1;
+      }
+
+      .intro-description {
+        max-width: 610px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.75;
+      }
+
+      .time-note {
+        flex: 0 0 auto;
+        margin-bottom: 4px;
+        padding: 10px 14px;
+        border: 1px solid #e5ded2;
+        border-radius: 999px;
+        background: rgba(255, 254, 250, 0.78);
+        color: #596972;
+        font-size: 0.78rem;
+        font-weight: 500;
+      }
+
+      .time-note span {
+        color: var(--brand-dark);
+        font-weight: 700;
+      }
+
+      .form-card {
+        overflow: hidden;
+        border: 1px solid rgba(25, 42, 54, 0.09);
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: 0 24px 70px rgba(27, 39, 45, 0.09);
       }
 
       .form-step {
@@ -196,13 +372,13 @@
 
       .form-step.active {
         display: block;
-        animation: fadeIn 0.5s ease;
+        animation: fadeIn 0.35s ease;
       }
 
       @keyframes fadeIn {
         from {
           opacity: 0;
-          transform: translateY(10px);
+          transform: translateY(6px);
         }
 
         to {
@@ -211,16 +387,241 @@
         }
       }
 
-      .input-highlight {
-        transition: all 0.3s ease;
+      .form-progress {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 2vw, 22px);
+        padding: 23px clamp(20px, 4vw, 44px);
+        border-bottom: 1px solid var(--line);
+        background: #faf9f5;
       }
 
-      .input-highlight:focus {
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      .progress-item {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        color: #879198;
+        font-size: 0.82rem;
+        font-weight: 500;
+        transition: color 180ms ease;
+      }
+
+      .progress-number {
+        display: inline-flex;
+        flex: 0 0 34px;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid #d6d8d5;
+        border-radius: 50%;
+        background: #fffefa;
+        color: #78858c;
+        font-size: 0.72rem;
+        font-weight: 600;
+        transition: all 180ms ease;
+      }
+
+      .progress-item.is-active {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .progress-item.is-active .progress-number {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+        box-shadow: 0 0 0 4px rgba(25, 42, 54, 0.08);
+      }
+
+      .progress-item.is-complete {
+        color: #52635c;
+      }
+
+      .progress-item.is-complete .progress-number {
+        border-color: #72847a;
+        background: #72847a;
+        color: #fff;
+      }
+
+      .progress-connector {
+        flex: 0 1 80px;
+        height: 1px;
+        background: #dcded9;
+        transition: background 180ms ease;
+      }
+
+      .progress-connector.is-complete {
+        background: #72847a;
+      }
+
+      .onboarding-form {
+        padding: clamp(22px, 5vw, 48px);
+      }
+
+      .step-title {
+        margin: 0 0 8px;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.55rem, 3vw, 2rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+      }
+
+      .step-description {
+        margin: 0 0 30px;
+        color: var(--muted);
+        font-size: 0.87rem;
+        line-height: 1.65;
+      }
+
+      #onboardingForm label {
+        color: #34444d;
+      }
+
+      #onboardingForm input[type="text"],
+      #onboardingForm input[type="email"],
+      #onboardingForm input[type="tel"],
+      #onboardingForm input[type="url"],
+      #onboardingForm select,
+      #onboardingForm textarea {
+        min-height: 48px;
+        border: 1px solid #d7d9d5;
+        border-radius: 8px;
+        background-color: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.9rem;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      #onboardingForm textarea {
+        min-height: 100px;
+        line-height: 1.6;
+      }
+
+      #onboardingForm input::placeholder,
+      #onboardingForm textarea::placeholder {
+        color: #9aa2a4;
+      }
+
+      .input-highlight {
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      #onboardingForm input:focus,
+      #onboardingForm select:focus,
+      #onboardingForm textarea:focus {
+        border-color: #a85b3f;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(192, 112, 79, 0.15);
+      }
+
+      #onboardingForm input[type="checkbox"] {
+        accent-color: var(--brand-dark);
+      }
+
+      #step2 input[type="radio"] + div {
+        border: 1px solid #dfdfd8;
+        border-radius: 10px;
+        background: #fff;
+        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+      }
+
+      #step2 input[type="radio"] + div > div:first-child {
+        height: 68px;
+      }
+
+      #step2 input[type="radio"]:checked + div {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(240, 74, 36, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 32px;
+      }
+
+      .form-actions button {
+        min-height: 48px;
+        padding: 12px 22px;
+        border-radius: 7px;
+        font: inherit;
+        font-size: 0.87rem;
+        font-weight: 600;
+        transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+      }
+
+      .form-actions .button-primary {
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .form-actions .button-primary:hover {
+        border-color: var(--brand-dark);
+        background: var(--brand-dark);
+        transform: translateY(-1px);
+      }
+
+      .form-actions .button-secondary {
+        border: 1px solid #d8dbd8;
+        background: transparent;
+        color: #48575e;
+      }
+
+      .form-actions .button-secondary:hover:not(:disabled) {
+        border-color: #aab3b2;
+        background: #f5f5f1;
+      }
+
+      .form-actions button:focus-visible,
+      .header-contact:focus-visible,
+      .agency-brand:focus-visible,
+      #onboardingForm a:focus-visible {
+        outline: 3px solid rgba(240, 74, 36, 0.4);
+        outline-offset: 3px;
+      }
+
+      .privacy-note {
+        margin: 20px 0 0;
+        color: #7a8589;
+        font-size: 0.76rem;
+        line-height: 1.6;
+        text-align: center;
       }
 
       .success-modal {
         animation: modalSlideIn 0.3s ease-out;
+      }
+
+      .success-overlay {
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(17, 29, 37, 0.58);
+      }
+
+      .success-overlay.hidden {
+        display: none;
+      }
+
+      .success-modal__panel {
+        position: relative;
+        width: min(100%, 440px);
+        padding: 30px;
+        border: 1px solid rgba(25, 42, 54, 0.1);
+        border-radius: 14px;
+        background: var(--paper);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
       }
 
       @keyframes modalSlideIn {
@@ -234,75 +635,187 @@
           transform: scale(1) translateY(0);
         }
       }
+
+      @media (max-width: 640px) {
+        .site-header__inner {
+          width: min(100% - 32px, 1160px);
+          min-height: 72px;
+          gap: 12px;
+        }
+
+        .agency-brand {
+          gap: 10px;
+        }
+
+        .agency-brand img {
+          flex-basis: 118px;
+          width: 118px;
+        }
+
+        .agency-brand__divider {
+          height: 28px;
+        }
+
+        .agency-brand__name {
+          max-width: 72px;
+          font-size: 0.62rem;
+          line-height: 1.25;
+        }
+
+        .header-contact {
+          font-size: 0.74rem;
+        }
+
+        .header-contact__full {
+          display: none;
+        }
+
+        .header-contact__short {
+          display: inline;
+        }
+
+        .onboarding-main {
+          padding: 38px 14px 44px;
+        }
+
+        .intro-row {
+          display: block;
+          margin-bottom: 22px;
+        }
+
+        .intro-description {
+          font-size: 0.9rem;
+        }
+
+        .time-note {
+          display: inline-block;
+          margin-top: 16px;
+        }
+
+        .form-card {
+          border-radius: 13px;
+        }
+
+        .form-progress {
+          gap: 8px;
+          padding: 16px 14px;
+        }
+
+        .progress-item {
+          flex-direction: column;
+          gap: 6px;
+          text-align: center;
+          font-size: 0.66rem;
+          line-height: 1.2;
+        }
+
+        .progress-number {
+          flex-basis: 30px;
+          width: 30px;
+          height: 30px;
+        }
+
+        .progress-connector {
+          flex: 0 1 20px;
+          margin-top: -18px;
+        }
+
+        .form-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .form-actions button {
+          width: 100%;
+        }
+
+        .success-modal__panel {
+          padding: 24px 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     </style>
   </head>
 
   <body class="min-h-screen">
-    <custom-navbar></custom-navbar>
-
-    <main class="container mx-auto px-4 py-12 max-w-4xl">
-      <div class="text-center mb-12">
-        <h1
-          class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2"
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a
+          class="agency-brand"
+          href="index.html"
+          aria-label="Isaacski Web Development Agency home"
         >
-          Let's plan your project
-        </h1>
-        <p class="text-gray-600 max-w-2xl mx-auto">
+          <img
+            src="assets/img/logo/logo-2.png"
+            alt="Isaacski"
+            width="1557"
+            height="506"
+          />
+          <span class="agency-brand__divider" aria-hidden="true"></span>
+          <span class="agency-brand__name">Web Development Agency</span>
+        </a>
+        <a class="header-contact" href="contact.html">
+          <span class="header-contact__full">Need help? Contact us</span>
+          <span class="header-contact__short">Contact</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="onboarding-main">
+      <div class="intro-row">
+        <div class="intro-copy">
+          <span class="eyebrow">A thoughtful start to your next project</span>
+          <h1 class="intro-title">Let's plan your project.</h1>
+          <p class="intro-description">
           Tell us about your business and what you need. If you're unsure about
           any answer, you can say so.
-        </p>
+          </p>
+        </div>
+        <div class="time-note"><span>5-7 min</span> to complete</div>
       </div>
 
-      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
-        <!-- Progress steps -->
-        <div
-          class="flex items-center justify-between px-4 sm:px-6 md:px-8 py-3 sm:py-4 bg-gradient-to-r from-indigo-500 to-purple-600"
-        >
-          <div
-            class="progress-item flex-1 text-center text-white font-medium text-xs sm:text-sm md:text-base"
-            data-step="step1"
-          >
-            <span class="hidden sm:inline">1. Basic Info</span>
-            <span class="sm:hidden">1. Info</span>
+      <div class="form-card">
+        <div class="form-progress" aria-label="Form progress" role="list">
+          <div class="progress-item" data-step="step1" role="listitem">
+            <span class="progress-number">01</span>
+            <span>About you</span>
           </div>
-          <div
-            class="w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center mx-1 sm:mx-2 rounded-full bg-white bg-opacity-20 flex-shrink-0"
-          >
-            <i
-              data-feather="arrow-right"
-              class="text-white w-3 h-3 sm:w-4 sm:h-4"
-            ></i>
+          <span
+            class="progress-connector"
+            data-progress-to="step2"
+            role="presentation"
+          ></span>
+          <div class="progress-item" data-step="step2" role="listitem">
+            <span class="progress-number">02</span>
+            <span>Your project</span>
           </div>
-          <div
-            class="progress-item flex-1 text-center text-white font-medium opacity-50 text-xs sm:text-sm md:text-base"
-            data-step="step2"
-          >
-            <span class="hidden sm:inline">2. Project Details</span>
-            <span class="sm:hidden">2. Project</span>
-          </div>
-          <div
-            class="w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center mx-1 sm:mx-2 rounded-full bg-white bg-opacity-20 opacity-50 flex-shrink-0"
-          >
-            <i
-              data-feather="arrow-right"
-              class="text-white w-3 h-3 sm:w-4 sm:h-4"
-            ></i>
-          </div>
-          <div
-            class="progress-item flex-1 text-center text-white font-medium opacity-50 text-xs sm:text-sm md:text-base"
-            data-step="step3"
-          >
-            <span class="hidden sm:inline">3. Final Review</span>
-            <span class="sm:hidden">3. Review</span>
+          <span
+            class="progress-connector"
+            data-progress-to="step3"
+            role="presentation"
+          ></span>
+          <div class="progress-item" data-step="step3" role="listitem">
+            <span class="progress-number">03</span>
+            <span>Review</span>
           </div>
         </div>
-        <form id="onboardingForm" class="p-8">
+        <form id="onboardingForm" class="onboarding-form">
           <!-- Step 1: Basic Information -->
           <div class="form-step active" id="step1">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-6">
+            <h2 class="step-title">
               About You and Your Business
             </h2>
-            <p class="text-sm text-gray-500 mb-6">
+            <p class="step-description">
               Fields marked required must be completed. All other details are
               optional.
             </p>
@@ -481,19 +994,17 @@
               ></textarea>
             </div>
 
-            <div
-              class="flex flex-col sm:flex-row sm:justify-between gap-4 sm:gap-0"
-            >
+            <div class="form-actions">
               <button
                 type="button"
-                class="px-4 sm:px-6 py-3 bg-gray-200 text-gray-800 rounded-lg font-medium hover:bg-gray-300 transition"
+                class="button-secondary"
                 disabled
               >
                 Previous
               </button>
               <button
                 type="button"
-                class="px-4 sm:px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
+                class="button-primary"
                 onclick="validateStep1()"
               >
                 Next: Project Details
@@ -503,9 +1014,12 @@
 
           <!-- Step 2: Project Details -->
           <div class="form-step" id="step2">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-6">
-              Project Details
+            <h2 class="step-title">
+              About Your Project
             </h2>
+            <p class="step-description">
+              Share what you have in mind. You can leave optional details blank.
+            </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div>
@@ -730,17 +1244,17 @@
               </div>
             </div>
 
-            <div class="flex justify-between">
+            <div class="form-actions">
               <button
                 type="button"
-                class="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg font-medium hover:bg-gray-300 transition"
+                class="button-secondary"
                 onclick="prevStep('step2', 'step1')"
               >
                 Previous
               </button>
               <button
                 type="button"
-                class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
+                class="button-primary"
                 onclick="validateStep2()"
               >
                 Next: Final Review
@@ -750,16 +1264,32 @@
 
           <!-- Step 3: Final Review -->
           <div class="form-step" id="step3">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-6">
+            <h2 class="step-title">
               Final Review
             </h2>
+            <p class="step-description">
+              Confirm your details, then send your project enquiry to our team.
+            </p>
 
             <div class="space-y-6 mb-8">
               <div class="flex items-start">
                 <div
                   class="flex-shrink-0 h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center"
                 >
-                  <i data-feather="check" class="text-indigo-600"></i>
+                  <svg
+                    aria-hidden="true"
+                    class="h-5 w-5 text-indigo-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="m5 12 4 4L19 6"
+                    ></path>
+                  </svg>
                 </div>
                 <div class="ml-4">
                   <h3 class="text-lg font-medium text-gray-900">
@@ -882,12 +1412,10 @@
                 >
               </div>
             </div>
-            <div
-              class="flex flex-col sm:flex-row sm:justify-between gap-4 sm:gap-0 mt-8"
-            >
+            <div class="form-actions">
               <button
                 type="button"
-                class="px-4 sm:px-6 py-3 bg-gray-200 text-gray-800 rounded-lg font-medium hover:bg-gray-300 transition"
+                class="button-secondary"
                 onclick="prevStep('step3', 'step2')"
               >
                 Previous
@@ -895,7 +1423,7 @@
               <button
                 type="submit"
                 id="submitBtn"
-                class="px-4 sm:px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition flex items-center justify-center space-x-2"
+                class="button-primary flex items-center justify-center space-x-2"
               >
                 <span id="submitText">Submit Project Details</span>
                 <div
@@ -906,17 +1434,23 @@
             </div>
           </div>
         </form>
+        <p class="privacy-note">
+          Your information is used only to understand your project and respond to
+          your enquiry.
+        </p>
       </div>
     </main>
 
     <!-- Success Modal -->
     <div
       id="successModal"
-      class="fixed inset-0 bg-black bg-opacity-50 overflow-y-auto h-full w-full hidden"
-      id="my-modal"
+      class="success-overlay fixed inset-0 overflow-y-auto h-full w-full hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="successModalTitle"
     >
       <div
-        class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white"
+        class="success-modal success-modal__panel"
       >
         <div class="mt-3 text-center">
           <div
@@ -937,7 +1471,10 @@
               ></path>
             </svg>
           </div>
-          <h3 class="text-lg leading-6 font-medium text-gray-900 mt-4">
+          <h3
+            id="successModalTitle"
+            class="text-lg leading-6 font-medium text-gray-900 mt-4"
+          >
             Project Details Submitted Successfully!
           </h3>
           <div class="mt-2 px-7 py-3">
@@ -1198,13 +1735,7 @@
               // Reset to step 1 after successful submission
               document.getElementById("step1").classList.add("active");
               document.getElementById("step3").classList.remove("active");
-              // Reset progress indicators
-              document.querySelectorAll(".progress-item").forEach((item) => {
-                item.classList.add("opacity-50");
-              });
-              document
-                .querySelector('[data-step="step1"]')
-                .classList.remove("opacity-50");
+              updateProgress("step1");
 
               // Auto-hide modal after 5 seconds
               setTimeout(() => {
