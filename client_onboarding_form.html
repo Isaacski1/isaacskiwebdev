@@ -154,6 +154,7 @@
           currentStep.classList.remove("active");
           nextStep.classList.add("active");
           updateProgress(nextStepId);
+          scrollToFormStart();
         }
       }
 
@@ -165,6 +166,19 @@
           currentStep.classList.remove("active");
           prevStep.classList.add("active");
           updateProgress(prevStepId);
+          scrollToFormStart();
+        }
+      }
+
+      function scrollToFormStart() {
+        const formCard = document.querySelector(".form-card");
+        if (formCard) {
+          const behavior = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches
+            ? "auto"
+            : "smooth";
+          formCard.scrollIntoView({ behavior, block: "start" });
         }
       }
 
