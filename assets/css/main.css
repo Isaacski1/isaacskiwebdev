@@ -13069,4 +13069,54 @@ section ul li {
 .hero-video-section .hero-content h1 {
   color: #efefef;
 }
+
+.hero-video-section .hero-content p {
+  max-width: 760px;
+  margin: 18px auto 0;
+  color: #efefef;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.home-services-grid .service-box {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.home-services-grid .service-box h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.home-services-grid .service-box h3 a {
+  color: inherit;
+}
+
+@media (max-width: 991px) {
+  .home-services-grid .service-box {
+    min-height: 0;
+  }
+
+  .hero-video-section .hero-content p {
+    max-width: 620px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  .hero-video-section .hero-content p {
+    max-width: 100%;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .home-services-grid .service-box h3 {
+    font-size: 20px;
+  }
+}
 /* Video Hero End */

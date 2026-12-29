@@ -10,19 +10,19 @@
     />
     <meta
       name="description"
-      content="Get in touch with Isaacski Web Development Agency. We’re ready to discuss your website or IT project and help bring your vision online."
+      content="Tell Isaacski Web Development Agency about your business and web project. Share your goals, requirements, budget, and timeline."
     />
     <meta
       name="keywords"
-      content="CLient Onboarding Form, Web Design Consultation, Get Quote, Website Support, Ghana Web Agency"
+      content="client onboarding, web design brief, website project, web development"
     />
     <meta
       property="og:title"
-      content="Client Onboarding Form - Isaacski Web Development Agency"
+      content="Client Project Onboarding - Isaacski Web Development Agency"
     />
     <meta
       property="og:description"
-      content="Reach out for professional web design and IT solutions. Let’s work together."
+      content="Share your business and project details to help us plan the right web solution."
     />
     <meta
       property="og:url"
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Contact - Isaacski Web Development Agency"
+      content="Client Project Onboarding - Isaacski Web Development Agency"
     />
     <meta
       name="twitter:description"
@@ -51,9 +51,7 @@
     />
     <!-- Meta APP ID -->
     <meta property="fb:app_id" content="1502771303972459" />
-    <title>
-      Client Onboarding Form | Isaacski Web Development Agency in Ghana
-    </title>
+    <title>Client Project Onboarding | Isaacski Web Development Agency</title>
     <!--<< Favicon >>-->
     <link
       rel="apple-touch-icon"
@@ -247,10 +245,11 @@
         <h1
           class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2"
         >
-          Welcome to Isaacski Web Development Agency Client Onboarding!
+          Let's plan your project
         </h1>
         <p class="text-gray-600 max-w-2xl mx-auto">
-          Let's gather all the details we need to create your perfect website.
+          Tell us about your business and what you need. If you're unsure about
+          any answer, you can say so.
         </p>
       </div>
 
@@ -278,8 +277,8 @@
             class="progress-item flex-1 text-center text-white font-medium opacity-50 text-xs sm:text-sm md:text-base"
             data-step="step2"
           >
-            <span class="hidden sm:inline">2. Design Preferences</span>
-            <span class="sm:hidden">2. Design</span>
+            <span class="hidden sm:inline">2. Project Details</span>
+            <span class="sm:hidden">2. Project</span>
           </div>
           <div
             class="w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center mx-1 sm:mx-2 rounded-full bg-white bg-opacity-20 opacity-50 flex-shrink-0"
@@ -301,15 +300,19 @@
           <!-- Step 1: Basic Information -->
           <div class="form-step active" id="step1">
             <h2 class="text-2xl font-semibold text-gray-800 mb-6">
-              Basic Information
+              About You and Your Business
             </h2>
+            <p class="text-sm text-gray-500 mb-6">
+              Fields marked required must be completed. All other details are
+              optional.
+            </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div>
                 <label
                   for="agencyName"
                   class="block text-sm font-medium text-gray-700 mb-1"
-                  >Agency Name</label
+                  >Business or Organization Name (required)</label
                 >
                 <input
                   type="text"
@@ -323,7 +326,7 @@
                 <label
                   for="contactPerson"
                   class="block text-sm font-medium text-gray-700 mb-1"
-                  >Contact Person</label
+                  >Your Name (required)</label
                 >
                 <input
                   type="text"
@@ -337,7 +340,7 @@
                 <label
                   for="email"
                   class="block text-sm font-medium text-gray-700 mb-1"
-                  >Email Address</label
+                  >Email Address (required)</label
                 >
                 <input
                   type="email"
@@ -351,14 +354,82 @@
                 <label
                   for="phone"
                   class="block text-sm font-medium text-gray-700 mb-1"
-                  >Phone Number</label
+                  >Phone Number (optional)</label
                 >
                 <input
                   type="tel"
                   id="phone"
                   name="phone"
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div>
+                <label
+                  for="contactRole"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Your Role (optional)</label
+                >
+                <input
+                  type="text"
+                  id="contactRole"
+                  name="contactRole"
+                  placeholder="e.g. Owner, manager, marketing lead"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+              </div>
+              <div>
+                <label
+                  for="businessType"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Business or organization type (required)</label
+                >
+                <select
+                  id="businessType"
+                  name="businessType"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                   required
+                >
+                  <option value="">Select a type</option>
+                  <option>Retail or e-commerce</option>
+                  <option>Food, hospitality, or tourism</option>
+                  <option>Professional or local services</option>
+                  <option>Healthcare or wellness</option>
+                  <option>Education or training</option>
+                  <option>Construction or real estate</option>
+                  <option>Nonprofit or community organization</option>
+                  <option>Arts, media, or entertainment</option>
+                  <option>Technology</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div id="otherBusinessTypeWrap" class="hidden">
+                <label
+                  for="otherBusinessType"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Please specify your type</label
+                >
+                <input
+                  type="text"
+                  id="otherBusinessType"
+                  name="otherBusinessType"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+              </div>
+              <div>
+                <label
+                  for="location"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Location or service area (optional)</label
+                >
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  placeholder="City, country, or areas you serve"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                 />
               </div>
             </div>
@@ -367,15 +438,46 @@
               <label
                 for="aboutAgency"
                 class="block text-sm font-medium text-gray-700 mb-1"
-                >About Your Agency</label
+                >What does your business or organization do? (required)</label
               >
               <textarea
                 id="aboutAgency"
                 name="aboutAgency"
-                rows="4"
+                rows="3"
                 class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                placeholder="Tell us about your real estate agency, your mission, and what makes you unique..."
+                placeholder="Describe your products or services and what makes your organization different."
                 required
+              ></textarea>
+            </div>
+
+            <div class="mb-8">
+              <label
+                for="projectGoals"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >What would you like this project to achieve? (required)</label
+              >
+              <textarea
+                id="projectGoals"
+                name="projectGoals"
+                rows="3"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                placeholder="For example: get more enquiries, sell online, take bookings, or share information. If you're not sure, tell us that."
+                required
+              ></textarea>
+            </div>
+
+            <div class="mb-8">
+              <label
+                for="targetAudience"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Who do you want to reach? (optional)</label
+              >
+              <textarea
+                id="targetAudience"
+                name="targetAudience"
+                rows="2"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                placeholder="Describe your customers, clients, students, members, or other audience."
               ></textarea>
             </div>
 
@@ -394,20 +496,87 @@
                 class="px-4 sm:px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
                 onclick="validateStep1()"
               >
-                Next: Design Preferences
+                Next: Project Details
               </button>
             </div>
           </div>
 
-          <!-- Step 2: Design Preferences -->
+          <!-- Step 2: Project Details -->
           <div class="form-step" id="step2">
             <h2 class="text-2xl font-semibold text-gray-800 mb-6">
-              Design Preferences
+              Project Details
             </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div>
+                <label
+                  for="projectType"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >What do you need? (required)</label
+                >
+                <select
+                  id="projectType"
+                  name="projectType"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                  required
+                >
+                  <option value="">Select a project type</option>
+                  <option>New website</option>
+                  <option>Redesign or update an existing website</option>
+                  <option>Online store</option>
+                  <option>Landing page</option>
+                  <option>Web application</option>
+                  <option>Website maintenance or support</option>
+                  <option>Other</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div id="otherProjectTypeWrap" class="hidden">
+                <label
+                  for="otherProjectType"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Please describe the project type</label
+                >
+                <input
+                  type="text"
+                  id="otherProjectType"
+                  name="otherProjectType"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+              </div>
+              <div>
+                <label
+                  for="currentWebsite"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Current website (optional)</label
+                >
+                <input
+                  type="url"
+                  id="currentWebsite"
+                  name="currentWebsite"
+                  placeholder="https://example.com"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+              </div>
+              <div>
+                <label
+                  for="referenceWebsite"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Example website you like (optional)</label
+                >
+                <input
+                  type="url"
+                  id="referenceWebsite"
+                  name="referenceWebsite"
+                  placeholder="https://example.com"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+              </div>
+            </div>
 
             <div class="mb-8">
               <label class="block text-sm font-medium text-gray-700 mb-4"
-                >Website Style Preference</label
+                >Design style (optional, choose one if you have a preference)</label
               >
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <label class="relative">
@@ -416,7 +585,6 @@
                     name="stylePreference"
                     value="modern"
                     class="sr-only peer"
-                    checked
                   />
                   <div
                     class="flex flex-col items-center p-4 rounded-lg border-2 border-gray-300 peer-checked:border-indigo-500 bg-white hover:border-indigo-300 transition cursor-pointer"
@@ -426,7 +594,7 @@
                     ></div>
                     <span class="text-gray-800 font-medium">Modern</span>
                     <span class="text-xs text-gray-500 mt-1 text-center"
-                      >Clean lines, full-width images, bold typography</span
+                      >Clear, current, and easy to use</span
                     >
                   </div>
                 </label>
@@ -434,7 +602,7 @@
                   <input
                     type="radio"
                     name="stylePreference"
-                    value="luxury"
+                    value="professional"
                     class="sr-only peer"
                   />
                   <div
@@ -443,9 +611,9 @@
                     <div
                       class="w-full h-32 mb-3 bg-gradient-to-r from-gray-800 to-black rounded"
                     ></div>
-                    <span class="text-gray-800 font-medium">Luxury</span>
+                    <span class="text-gray-800 font-medium">Professional</span>
                     <span class="text-xs text-gray-500 mt-1 text-center"
-                      >Elegant, premium materials, sophisticated</span
+                      >Polished and business-focused</span
                     >
                   </div>
                 </label>
@@ -464,136 +632,101 @@
                     ></div>
                     <span class="text-gray-800 font-medium">Minimal</span>
                     <span class="text-xs text-gray-500 mt-1 text-center"
-                      >Simple, spacious, content-focused</span
+                      >Simple, spacious, and focused</span
                     >
+                  </div>
+                </label>
+                <label class="relative">
+                  <input type="radio" name="stylePreference" value="creative" class="sr-only peer" />
+                  <div class="flex flex-col items-center p-4 rounded-lg border-2 border-gray-300 peer-checked:border-indigo-500 bg-white hover:border-indigo-300 transition cursor-pointer">
+                    <div class="w-full h-32 mb-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded"></div>
+                    <span class="text-gray-800 font-medium">Creative</span>
+                    <span class="text-xs text-gray-500 mt-1 text-center">Expressive and distinctive</span>
+                  </div>
+                </label>
+                <label class="relative">
+                  <input type="radio" name="stylePreference" value="not-sure" class="sr-only peer" />
+                  <div class="flex flex-col items-center justify-center p-4 rounded-lg border-2 border-gray-300 peer-checked:border-indigo-500 bg-white hover:border-indigo-300 transition cursor-pointer h-full">
+                    <span class="text-gray-800 font-medium">No preference / not sure</span>
                   </div>
                 </label>
               </div>
             </div>
 
             <div class="mb-8">
-              <label class="block text-sm font-medium text-gray-700 mb-4"
-                >Color Scheme</label
+              <label
+                for="colorScheme"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Brand colors or color preference (optional)</label
               >
-              <div class="flex flex-wrap gap-3">
-                <label class="relative">
-                  <input
-                    type="radio"
-                    name="colorScheme"
-                    value="indigo"
-                    class="sr-only peer"
-                    checked
-                  />
-                  <div
-                    class="w-12 h-12 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-transparent peer-checked:ring-indigo-300 cursor-pointer hover:opacity-90 transition"
-                  ></div>
-                </label>
-                <label class="relative">
-                  <input
-                    type="radio"
-                    name="colorScheme"
-                    value="emerald"
-                    class="sr-only peer"
-                  />
-                  <div
-                    class="w-12 h-12 rounded-full bg-emerald-600 ring-2 ring-offset-2 ring-transparent peer-checked:ring-emerald-300 cursor-pointer hover:opacity-90 transition"
-                  ></div>
-                </label>
-                <label class="relative">
-                  <input
-                    type="radio"
-                    name="colorScheme"
-                    value="rose"
-                    class="sr-only peer"
-                  />
-                  <div
-                    class="w-12 h-12 rounded-full bg-rose-600 ring-2 ring-offset-2 ring-transparent peer-checked:ring-rose-300 cursor-pointer hover:opacity-90 transition"
-                  ></div>
-                </label>
-                <label class="relative">
-                  <input
-                    type="radio"
-                    name="colorScheme"
-                    value="amber"
-                    class="sr-only peer"
-                  />
-                  <div
-                    class="w-12 h-12 rounded-full bg-amber-600 ring-2 ring-offset-2 ring-transparent peer-checked:ring-amber-300 cursor-pointer hover:opacity-90 transition"
-                  ></div>
-                </label>
-                <label class="relative">
-                  <input
-                    type="radio"
-                    name="colorScheme"
-                    value="custom"
-                    class="sr-only peer"
-                  />
-                  <div
-                    class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 ring-2 ring-offset-2 ring-transparent peer-checked:ring-pink-300 cursor-pointer hover:opacity-90 transition"
-                  ></div>
-                </label>
-              </div>
+              <input
+                type="text"
+                id="colorScheme"
+                name="colorScheme"
+                placeholder="Color names, codes, or 'not sure'"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              />
             </div>
 
             <div class="mb-8">
-              <label class="block text-sm font-medium text-gray-700 mb-1"
-                >Must-Have Features (Select all that apply)</label
-              >
+              <label class="block text-sm font-medium text-gray-700 mb-1">What should visitors be able to do? (optional, select all that apply)</label>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
                 <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="features"
-                    value="property-search"
-                    class="rounded text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <span>Advanced Property Search</span>
+                  <input type="checkbox" name="features" value="Contact or enquiry form" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Contact or enquiry form</span>
                 </label>
                 <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="features"
-                    value="virtual-tours"
-                    class="rounded text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <span>Virtual Tours Integration</span>
+                  <input type="checkbox" name="features" value="Sell products or services online" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Sell products or services online</span>
                 </label>
                 <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="features"
-                    value="agent-profiles"
-                    class="rounded text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <span>Agent Profiles</span>
+                  <input type="checkbox" name="features" value="Accept online payments" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Accept online payments</span>
                 </label>
                 <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="features"
-                    value="mortgage-calculator"
-                    class="rounded text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <span>Mortgage Calculator</span>
+                  <input type="checkbox" name="features" value="Take appointments or bookings" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Take appointments or bookings</span>
                 </label>
                 <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="features"
-                    value="neighborhood-info"
-                    class="rounded text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <span>Neighborhood Information</span>
+                  <input type="checkbox" name="features" value="Show products or services" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Show products or services</span>
                 </label>
                 <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="features"
-                    value="blog"
-                    class="rounded text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <span>Blog/News Section</span>
+                  <input type="checkbox" name="features" value="Share articles or updates" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Share articles or updates</span>
                 </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                  <input type="checkbox" name="features" value="Show a portfolio or gallery" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Show a portfolio or gallery</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                  <input type="checkbox" name="features" value="Customer accounts or member area" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Customer accounts or member area</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                  <input type="checkbox" name="features" value="Maps or directions" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Maps or directions</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                  <input type="checkbox" name="features" value="WhatsApp or social media links" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>WhatsApp or social media links</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                  <input type="checkbox" name="features" value="Multiple languages" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Multiple languages</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                  <input type="checkbox" name="features" value="Other or custom functionality" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Other or custom functionality</span>
+                </label>
+              </div>
+              <div class="mt-4">
+                <label for="pagesNeeded" class="block text-sm font-medium text-gray-700 mb-1">Pages or information to include (optional)</label>
+                <textarea id="pagesNeeded" name="pagesNeeded" rows="2" placeholder="For example: Home, About, Services, Contact" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"></textarea>
+              </div>
+              <div class="mt-4">
+                <label for="otherRequirements" class="block text-sm font-medium text-gray-700 mb-1">Other functionality or integrations (optional)</label>
+                <textarea id="otherRequirements" name="otherRequirements" rows="2" placeholder="Describe anything not listed above, or leave this blank." class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"></textarea>
               </div>
             </div>
 
@@ -639,55 +772,75 @@
                 </div>
               </div>
 
-              <div
-                class="border-t border-b border-gray-200 divide-y divide-gray-200"
-              >
+              <div class="border-t border-b border-gray-200 divide-y divide-gray-200 text-sm text-gray-600">
                 <div class="py-4">
-                  <h4 class="font-medium text-gray-800">Basic Information</h4>
-                  <div
-                    class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600"
-                  >
-                    <div>
-                      <span class="font-medium">Agency Name:</span>
-                      <span id="review-agencyName" class="text-gray-800"></span>
-                    </div>
-                    <div>
-                      <span class="font-medium">Contact Person:</span>
-                      <span
-                        id="review-contactPerson"
-                        class="text-gray-800"
-                      ></span>
-                    </div>
-                    <div>
-                      <span class="font-medium">Email:</span>
-                      <span id="review-email" class="text-gray-800"></span>
-                    </div>
-                    <div>
-                      <span class="font-medium">Phone:</span>
-                      <span id="review-phone" class="text-gray-800"></span>
-                    </div>
-                  </div>
+                  <h4 class="font-medium text-gray-800">Business and contact</h4>
+                  <p><strong>Business:</strong> <span id="review-agencyName"></span></p>
+                  <p><strong>Contact:</strong> <span id="review-contactPerson"></span></p>
+                  <p><strong>Role:</strong> <span id="review-contactRole"></span></p>
+                  <p>                  <strong>Email:</strong> <span id="review-email"></span></p>
+                  <p><strong>Phone:</strong> <span id="review-phone"></span></p>
+                  <p><strong>Type:</strong> <span id="review-businessType"></span></p>
+                  <p><strong>Location:</strong> <span id="review-location"></span></p>
+                  <p><strong>About:</strong> <span id="review-aboutAgency"></span></p>
+                  <p><strong>Goals:</strong> <span id="review-projectGoals"></span></p>
+                  <p><strong>Audience:</strong> <span id="review-targetAudience"></span></p>
                 </div>
+                <div class="py-4">
+                  <h4 class="font-medium text-gray-800">Project</h4>
+                  <p><strong>Project type:</strong> <span id="review-projectType"></span></p>
+                  <p><strong>Current website:</strong> <span id="review-currentWebsite"></span></p>
+                  <p><strong>Reference:</strong> <span id="review-referenceWebsite"></span></p>
+                  <p><strong>Features:</strong> <span id="review-features"></span></p>
+                  <p><strong>Pages:</strong> <span id="review-pagesNeeded"></span></p>
+                  <p><strong>Style:</strong> <span id="review-style"></span></p>
+                  <p><strong>Colors:</strong> <span id="review-color"></span></p>
+                  <p><strong>Other requirements:</strong> <span id="review-otherRequirements"></span></p>
+                  <p><strong>Content and brand materials:</strong> <span id="review-contentAssets"></span></p>
+                  <p><strong>Domain or hosting:</strong> <span id="review-domainHosting"></span></p>
+                  <p><strong>Budget:</strong> <span id="review-budget"></span></p>
+                  <p><strong>Timeline:</strong> <span id="review-timeline"></span></p>
+                  <p><strong>Additional notes:</strong> <span id="review-additionalNotes"></span></p>
+                </div>
+              </div>
+            </div>
 
-                <div class="py-4">
-                  <h4 class="font-medium text-gray-800">Design Preferences</h4>
-                  <div
-                    class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600"
-                  >
-                    <div>
-                      <span class="font-medium">Style:</span>
-                      <span id="review-style" class="text-gray-800"></span>
-                    </div>
-                    <div>
-                      <span class="font-medium">Color Scheme:</span>
-                      <span id="review-color" class="text-gray-800"></span>
-                    </div>
-                    <div>
-                      <span class="font-medium">Selected Features:</span>
-                      <span id="review-features" class="text-gray-800"></span>
-                    </div>
-                  </div>
-                </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label for="contentAssets" class="block text-sm font-medium text-gray-700 mb-1">Content and brand materials (optional)</label>
+                <select id="contentAssets" name="contentAssets" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200">
+                  <option value="">Choose an answer</option>
+                  <option>I have my logo, text, and images</option>
+                  <option>I have some materials</option>
+                  <option>I need help preparing them</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div>
+                <label for="domainHosting" class="block text-sm font-medium text-gray-700 mb-1">Domain or hosting (optional)</label>
+                <select id="domainHosting" name="domainHosting" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200">
+                  <option value="">Choose an answer</option>
+                  <option>I already have both</option>
+                  <option>I have a domain, but no hosting</option>
+                  <option>I need help with both</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div>
+                <label for="budget" class="block text-sm font-medium text-gray-700 mb-1">Approximate budget and currency (optional)</label>
+                <input type="text" id="budget" name="budget" placeholder="e.g. GHS 5,000–10,000, USD 1,000, or not sure" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" />
+              </div>
+              <div>
+                <label for="timeline" class="block text-sm font-medium text-gray-700 mb-1">Preferred timeline (optional)</label>
+                <select id="timeline" name="timeline" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200">
+                  <option value="">Choose an answer</option>
+                  <option>As soon as possible</option>
+                  <option>Within 2 weeks</option>
+                  <option>Within 1 month</option>
+                  <option>1–3 months</option>
+                  <option>Flexible</option>
+                  <option>Not sure yet</option>
+                </select>
               </div>
             </div>
 
@@ -702,7 +855,7 @@
                 name="additionalNotes"
                 rows="3"
                 class="w-full px-4 py-3 rounded-lg border border-gray-300 input-highlight focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                placeholder="Anything else we should know about your project?"
+                placeholder="Anything else we should know? You can also include links to your social profiles or brand materials."
               ></textarea>
             </div>
 
@@ -719,13 +872,13 @@
               <div class="ml-3 text-sm">
                 <label for="terms" class="font-medium text-gray-700"
                   >I agree to the
-                  <a href="#" class="text-indigo-600 hover:text-indigo-800"
+                  <a href="terms&amp;conditions.html" class="text-indigo-600 hover:text-indigo-800"
                     >Terms of Service</a
                   >
-                  and
-                  <a href="#" class="text-indigo-600 hover:text-indigo-800"
+                  and acknowledge the
+                  <a href="privacy-policy.html" class="text-indigo-600 hover:text-indigo-800"
                     >Privacy Policy</a
-                  ></label
+                  >.</label
                 >
               </div>
             </div>
@@ -744,7 +897,7 @@
                 id="submitBtn"
                 class="px-4 sm:px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition flex items-center justify-center space-x-2"
               >
-                <span id="submitText">Submit Application</span>
+                <span id="submitText">Submit Project Details</span>
                 <div
                   id="loadingSpinner"
                   class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
@@ -785,12 +938,12 @@
             </svg>
           </div>
           <h3 class="text-lg leading-6 font-medium text-gray-900 mt-4">
-            Application Submitted Successfully!
+            Project Details Submitted Successfully!
           </h3>
           <div class="mt-2 px-7 py-3">
             <p class="text-sm text-gray-500">
-              Thank you for your interest! We have received your application and
-              will contact you within 24 hours to discuss next steps.
+              Thank you! We have received your project details and will be in
+              touch to discuss the next steps.
             </p>
           </div>
           <div class="items-center px-4 py-3">
@@ -807,73 +960,117 @@
 
     <script>
       function validateStep1() {
-        const requiredFields = [
-          "agencyName",
-          "contactPerson",
-          "email",
-          "phone",
-          "aboutAgency",
-        ];
-        let isValid = true;
+        const invalidField = Array.from(
+          document.querySelectorAll("#step1 input, #step1 select, #step1 textarea"),
+        ).find((field) => !field.checkValidity());
 
-        requiredFields.forEach((fieldId) => {
-          const field = document.getElementById(fieldId);
-          if (!field.value.trim()) {
-            field.classList.add("border-red-500");
-            isValid = false;
-          } else {
-            field.classList.remove("border-red-500");
-          }
-        });
-
-        if (isValid) {
-          nextStep("step1", "step2");
-          updateReviewFields();
+        if (invalidField) {
+          invalidField.reportValidity();
+          return;
         }
+
+        nextStep("step1", "step2");
       }
 
       function validateStep2() {
+        syncConditionalFields();
+        const invalidField = Array.from(
+          document.querySelectorAll("#step2 input, #step2 select, #step2 textarea"),
+        ).find((field) => !field.checkValidity());
+
+        if (invalidField) {
+          invalidField.reportValidity();
+          return;
+        }
+
         nextStep("step2", "step3");
         updateReviewFields();
       }
 
+      function syncConditionalFields() {
+        const conditionalFields = [
+          ["businessType", "otherBusinessTypeWrap", "otherBusinessType"],
+          ["projectType", "otherProjectTypeWrap", "otherProjectType"],
+        ];
+
+        conditionalFields.forEach(([selectId, wrapperId, inputId]) => {
+          const isOther = document.getElementById(selectId).value === "Other";
+          document.getElementById(wrapperId).classList.toggle("hidden", !isOther);
+          document.getElementById(inputId).required = isOther;
+        });
+      }
+
       function updateReviewFields() {
-        // Basic Info
-        document.getElementById("review-agencyName").textContent =
-          document.getElementById("agencyName").value;
-        document.getElementById("review-contactPerson").textContent =
-          document.getElementById("contactPerson").value;
-        document.getElementById("review-email").textContent =
-          document.getElementById("email").value;
-        document.getElementById("review-phone").textContent =
-          document.getElementById("phone").value;
-
-        // Design Preferences
-        const stylePreference = document.querySelector(
+        const value = (id) =>
+          document.getElementById(id).value.trim() || "Not provided";
+        const selectedText = (id) => {
+          const select = document.getElementById(id);
+          return select.value
+            ? select.options[select.selectedIndex].text
+            : "Not provided";
+        };
+        const selectedStyle = document.querySelector(
           'input[name="stylePreference"]:checked',
-        ).value;
-        document.getElementById("review-style").textContent =
-          stylePreference.charAt(0).toUpperCase() + stylePreference.slice(1);
-
-        const colorScheme = document.querySelector(
-          'input[name="colorScheme"]:checked',
-        ).value;
-        document.getElementById("review-color").textContent =
-          colorScheme.charAt(0).toUpperCase() + colorScheme.slice(1);
-
+        );
         const selectedFeatures = Array.from(
           document.querySelectorAll('input[name="features"]:checked'),
         )
-          .map((el) =>
-            el.value
-              .split("-")
-              .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-              .join(" "),
-          )
+          .map((field) => field.value)
           .join(", ");
-        document.getElementById("review-features").textContent =
-          selectedFeatures || "None selected";
+        const businessType =
+          document.getElementById("businessType").value === "Other"
+            ? `Other: ${value("otherBusinessType")}`
+            : selectedText("businessType");
+        const projectType =
+          document.getElementById("projectType").value === "Other"
+            ? `Other: ${value("otherProjectType")}`
+            : selectedText("projectType");
+
+        const reviewValues = {
+          agencyName: value("agencyName"),
+          contactPerson: value("contactPerson"),
+          contactRole: value("contactRole"),
+          email: value("email"),
+          phone: value("phone"),
+          businessType,
+          location: value("location"),
+          aboutAgency: value("aboutAgency"),
+          projectGoals: value("projectGoals"),
+          projectType,
+          currentWebsite: value("currentWebsite"),
+          referenceWebsite: value("referenceWebsite"),
+          features: selectedFeatures || "None selected",
+          pagesNeeded: value("pagesNeeded"),
+          style: selectedStyle ? selectedStyle.value : "No preference",
+          color: value("colorScheme"),
+          targetAudience: value("targetAudience"),
+          otherRequirements: value("otherRequirements"),
+          contentAssets: selectedText("contentAssets"),
+          domainHosting: selectedText("domainHosting"),
+          budget: value("budget"),
+          timeline: selectedText("timeline"),
+          additionalNotes: value("additionalNotes"),
+        };
+
+        Object.entries(reviewValues).forEach(([key, fieldValue]) => {
+          const field = document.getElementById(`review-${key}`);
+          if (field) field.textContent = fieldValue;
+        });
       }
+
+      document
+        .getElementById("businessType")
+        .addEventListener("change", syncConditionalFields);
+      document
+        .getElementById("projectType")
+        .addEventListener("change", syncConditionalFields);
+      document
+        .getElementById("onboardingForm")
+        .addEventListener("input", updateReviewFields);
+      document
+        .getElementById("onboardingForm")
+        .addEventListener("change", updateReviewFields);
+      syncConditionalFields();
 
       // Close modal functionality
       document
@@ -918,22 +1115,57 @@
           const params = {
             agencyName: document.getElementById("agencyName").value,
             contactPerson: document.getElementById("contactPerson").value,
+            contactRole: document.getElementById("contactRole").value,
             email: document.getElementById("email").value,
             phone: document.getElementById("phone").value,
+            businessType: document.getElementById("businessType").value,
+            otherBusinessType:
+              document.getElementById("businessType").value === "Other"
+                ? document.getElementById("otherBusinessType").value
+                : "",
+            location: document.getElementById("location").value,
             aboutAgency: document.getElementById("aboutAgency").value,
-            stylePreference: document.querySelector(
-              'input[name="stylePreference"]:checked',
-            ).value,
-            colorScheme: document.querySelector(
-              'input[name="colorScheme"]:checked',
-            ).value,
+            projectGoals: document.getElementById("projectGoals").value,
+            targetAudience: document.getElementById("targetAudience").value,
+            projectType: document.getElementById("projectType").value,
+            otherProjectType:
+              document.getElementById("projectType").value === "Other"
+                ? document.getElementById("otherProjectType").value
+                : "",
+            currentWebsite: document.getElementById("currentWebsite").value,
+            referenceWebsite: document.getElementById("referenceWebsite").value,
+            stylePreference:
+              document.querySelector('input[name="stylePreference"]:checked')
+                ?.value || "No preference",
+            colorScheme: document.getElementById("colorScheme").value,
             features: Array.from(
               document.querySelectorAll('input[name="features"]:checked'),
             )
               .map((f) => f.value)
               .join(", "),
+            pagesNeeded: document.getElementById("pagesNeeded").value,
+            otherRequirements:
+              document.getElementById("otherRequirements").value,
+            contentAssets: document.getElementById("contentAssets").value,
+            domainHosting: document.getElementById("domainHosting").value,
+            budget: document.getElementById("budget").value,
+            timeline: document.getElementById("timeline").value,
             additionalNotes: document.getElementById("additionalNotes").value,
+            termsAccepted: document.getElementById("terms").checked
+              ? "Yes"
+              : "No",
           };
+          const clientNotes = params.additionalNotes.trim();
+          params.projectSummary = Object.entries(params)
+            .filter(([key]) => key !== "projectSummary" && key !== "termsAccepted")
+            .map(([key, value]) => `${key}: ${value || "Not provided"}`)
+            .join("\n");
+          params.additionalNotes = [
+            clientNotes ? `Client notes: ${clientNotes}` : "",
+            `Full project details:\n${params.projectSummary}`,
+          ]
+            .filter(Boolean)
+            .join("\n\n");
 
           const termsChecked = document.getElementById("terms").checked;
           if (!termsChecked) {
@@ -943,7 +1175,7 @@
             // Reset loading state
             submitBtn.disabled = false;
             submitBtn.classList.remove("opacity-75", "cursor-not-allowed");
-            submitText.textContent = "Submit Application";
+            submitText.textContent = "Submit Project Details";
             loadingSpinner.classList.add("hidden");
             return;
           }
@@ -953,7 +1185,7 @@
               // Reset loading state
               submitBtn.disabled = false;
               submitBtn.classList.remove("opacity-75", "cursor-not-allowed");
-              submitText.textContent = "Submit Application";
+              submitText.textContent = "Submit Project Details";
               loadingSpinner.classList.add("hidden");
 
               // Show success modal
@@ -962,6 +1194,7 @@
 
               // Reset form
               document.getElementById("onboardingForm").reset();
+              syncConditionalFields();
               // Reset to step 1 after successful submission
               document.getElementById("step1").classList.add("active");
               document.getElementById("step3").classList.remove("active");
@@ -982,7 +1215,7 @@
               // Reset loading state on error
               submitBtn.disabled = false;
               submitBtn.classList.remove("opacity-75", "cursor-not-allowed");
-              submitText.textContent = "Submit Application";
+              submitText.textContent = "Submit Project Details";
               loadingSpinner.classList.add("hidden");
               alert(
                 "Failed to send message. Please check your internet connection and try again.",
